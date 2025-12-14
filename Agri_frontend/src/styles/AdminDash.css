@@ -1,0 +1,186 @@
+.sidebar {
+  background-color: #2c3e50;
+  color: white;
+  padding: 20px;
+  /* min-height: 100vh; */
+}
+
+.admin-title {
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: bold;
+  color: #f1c40f;
+}
+
+.list-group-item {
+  background-color: transparent;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.list-group-item:hover {
+  background-color: #34495e;
+}
+
+.content {
+  padding: 30px;
+  background-color: white;
+  border-radius: 8px;
+}
+
+.stats {
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background-color: #27ae60;
+  /* color: white; */
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.stat-card h5 {
+  margin-bottom: 10px;
+}
+
+.user-table {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.table th {
+  background-color: #27ae60;
+  color: white;
+}
+
+.btn-danger {
+  background-color: #e74c3c;
+  border: none;
+}
+
+.btn-danger:hover {
+  background-color: #c0392b;
+}
+
+
+/* ----------- Responsive Enhancements ----------- */
+
+/* Mobile sidebar hidden by default */
+@media (max-width: 767px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #5c5959;
+    height: 100vh;
+    width: 70%;
+    padding: 20px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    z-index: 999;
+  }
+
+  .sidebar.active {
+    transform: translateX(0);
+  }
+
+  .content {
+    padding: 10px;
+  }
+
+  .stats .card {
+    text-align: center;
+  }
+
+  .table-responsive {
+    overflow-x: auto;
+  }
+}
+
+/* For tablet and larger screens - sidebar always visible */
+@media (min-width: 768px) {
+  .sidebar {
+    position: static;
+    transform: none;
+    height: auto;
+    box-shadow: none;
+  }
+
+  .content {
+    padding: 20px;
+  }
+}
+
+/* Sidebar base */
+.sidebar {
+  transition: left 0.3s ease-in-out;
+}
+
+/* Mobile Sidebar hidden by default */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    height: 100%;
+    width: 250px;
+    background-color: #212529;
+    color: white;
+    padding-top: 60px;
+    z-index: 1050;
+    transition: left 0.3s ease-in-out;
+  }
+
+  /* When active -> slide in */
+  .sidebar.active {
+    left: 0;
+  }
+
+  /* Overlay effect */
+  .sidebar::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 250px;
+    width: calc(100% - 250px);
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out;
+  }
+
+  .sidebar.active::after {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .content {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* Close button for mobile sidebar */
+@media (max-width: 768px) {
+  .close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 1100;
+  }
+
+  .close-btn:hover {
+    color: #ff5c5c;
+  }
+}
